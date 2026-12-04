@@ -1,0 +1,15 @@
+# Build output
+.build/
+build/
+*.dmg
+
+# macOS
+.DS_Store
+
+# Editors
+.swiftpm/
+*.xcodeproj/xcuserdata/
+.vscode/
+
+# Local tools
+.claude/

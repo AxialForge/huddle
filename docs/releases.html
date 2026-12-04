@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Huddle releases and versions</title>
+<meta name="description" content="Every version of Huddle, what changed, and how to check your download.">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="assets/site.css?v=1.1.3">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">Huddle</a>
+    <nav aria-label="Site">
+      <a href="./#features">Features</a>
+      <a href="./#how" class="opt">How it works</a>
+      <a href="./#permissions">Permissions</a>
+      <a href="./#app-store" class="opt">Why not the App Store</a>
+      <a href="./#install">Install</a>
+      <a href="releases.html" aria-current="page">Releases</a>
+      <a href="https://github.com/AxialForge/huddle">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="band">
+  <div class="in">
+    <span class="tag">Releases</span>
+    <h1>Versions of Huddle</h1>
+    <p class="lede">Every version, what changed in it, and how to check that your download is the real one.</p>
+
+    <div class="cta">
+      <a class="btn pri" href="https://github.com/AxialForge/huddle/releases/latest/download/Huddle.dmg">Download the latest (1.1)</a>
+      <a class="btn line" href="https://github.com/AxialForge/huddle/releases">All files on GitHub</a>
+    </div>
+
+    <article class="rel" id="v1.1">
+      <header>
+        <h2>Huddle 1.1</h2>
+        <span class="pill">Latest</span>
+        <span class="mute small">December 2026 · first public release · macOS 14 or later · Apple silicon and Intel</span>
+      </header>
+      <div class="note good" role="note">
+        <strong>Signed and notarized by Apple.</strong>
+        <p>Signed with a Developer ID and checked by Apple's notary service, so it opens normally. See <a href="./#install">how to install it</a>.</p>
+      </div>
+      <h3>New</h3>
+      <ul>
+        <li><strong>Desktop folders.</strong> Show any group on the desktop. Click to open it in place, drag to move it, drop apps on it.</li>
+        <li><strong>Folder appearance.</strong> Name, colour, transparency, icon (apps, folder, symbol, first app or your own picture) and size, with a live preview.</li>
+        <li><strong>Tutorial</strong> on first launch, replayable from Settings or the Huddle menu.</li>
+        <li><strong>Battery</strong> section in Settings with Huddle's measured energy use, and a battery saver.</li>
+        <li>Settings resizes and scrolls; the Huddle menu has Settings… (⌘,) and Show Tutorial….</li>
+        <li>Runs natively on Apple silicon and Intel Macs.</li>
+      </ul>
+      <h3>Safety and fixes</h3>
+      <ul>
+        <li>Huddle never writes the Dock's settings unless it could read them first, so your Dock can't be emptied by mistake.</li>
+        <li>If your groups file can't be read, a copy is kept before anything new is saved.</li>
+        <li>Turning a desktop folder off and on keeps its position and look.</li>
+        <li>Dock labels that macOS reset to "Huddle-XXXXXXXX" are put back at launch.</li>
+        <li>Edits can no longer land on the wrong group while you switch groups.</li>
+        <li>Unused folder pictures are deleted.</li>
+      </ul>
+      <h3>Known limits</h3>
+      <ul>
+        <li>Huddle can pause for a fraction of a second while it draws a new Dock icon.</li>
+        <li>Not yet tested: unplugging a second display, a Mac that has never allowed Accessibility, and Intel Macs.</li>
+      </ul>
+      <h3>Files</h3>
+      <table class="tbl">
+        <thead><tr><th>File</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/AxialForge/huddle/releases/download/v1.1/Huddle.dmg">Huddle.dmg</a></td><td>The app. Open it and drag Huddle to Applications.</td></tr>
+          <tr><td><a href="https://github.com/AxialForge/huddle/releases/download/v1.1/Huddle-1.1.dmg">Huddle-1.1.dmg</a></td><td>The same file, with the version in its name.</td></tr>
+          <tr><td><a href="https://github.com/AxialForge/huddle/releases/download/v1.1/SHA256SUMS.txt">SHA256SUMS.txt</a></td><td>Checksums, to confirm your download wasn't changed.</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="rel" id="v1.0">
+      <header>
+        <h2>Huddle 1.0</h2>
+        <span class="pill old">Not published</span>
+        <span class="mute small">December 2026 · development version</span>
+      </header>
+      <p>Built and tested privately; everything in it is included in 1.1.</p>
+      <ul>
+        <li>Add to Dock button in every group, and Dock icons that follow the macOS icon style.</li>
+        <li>Suggested groups from installed apps, and an app picker with search.</li>
+        <li>Settings with Permissions (Set Up All Permissions) and About.</li>
+        <li>Finder windows Huddle opened close when you come back to Huddle.</li>
+        <li>Earlier development stages: the menu bar app, Dock icons per group, the hover shelf, drop panel and "Add to a group?" prompt, shortcuts, Locate… for moved apps, and the right-click card.</li>
+      </ul>
+    </article>
+
+    <section id="verify">
+      <h2>Check your download</h2>
+      <p>Each release on GitHub includes <code>SHA256SUMS.txt</code>. After downloading, open Terminal and run:</p>
+      <p><code>shasum -a 256 ~/Downloads/Huddle.dmg</code></p>
+      <p>The long code it prints should match the line for <code>Huddle.dmg</code> in that file. If it doesn't, don't open it, and please <a href="https://github.com/AxialForge/huddle/issues">report it</a>.</p>
+
+      <h2 style="margin-top:1.4em">How versions are numbered</h2>
+      <p>A change in the first number (2.0) means a big change in how Huddle works. A change in the second (1.2) means new features. A third number (1.1.1) means fixes only.</p>
+
+      <h2 style="margin-top:1.4em">Updating</h2>
+      <p>Huddle doesn't check for updates by itself yet. To update, download the new version and drag it to Applications, replacing the old one. Your groups and settings are kept.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <span>Huddle · MIT licence · © 2026 AxialForge</span>
+    <a href="./">Home</a>
+    <a href="https://github.com/AxialForge/huddle">Source code</a>
+    <a href="https://github.com/AxialForge/huddle/blob/main/CHANGELOG.md">Full changelog</a>
+    <a href="https://github.com/AxialForge/huddle/issues">Report a problem</a>
+    <span class="r">This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+</body>
+</html>
