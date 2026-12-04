@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Huddle 1.1 Mockups</title>
+
+<style>
+/* VOICE everyday-technical: the next stage of a first Mac app, explained to its owner
+   IDEA the page behaves like the Mac desktop again, now with Huddle folders sitting on it
+   PICTURE working desktop: drag folders, open them, restyle them live, replay the tutorial
+   COLOUR same dusk wallpaper as the first plan, frosted glass, accent blue #0a84ff
+   TYPE Inter Tight display + Inter text
+   LAYOUT title, then desktop with the appearance inspector beside it; sections in two columns, stacked under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141518);--ink:light-dark(#121316,#eceef2);--mute:light-dark(#5b606a,#a2a8b3);--line:light-dark(#e3e5ea,#2b2e34);--card:light-dark(#f5f6f8,#1c1e22);--acc:#0a84ff;--ok:light-dark(#137333,#7ee2a0);--glass:light-dark(rgba(246,246,248,.66),rgba(40,42,48,.62))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:18px;margin-top:1.1em}
+p{margin:.4em 0 .9em;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.alt{background:var(--card)}
+.in{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--mute);max-width:64ch}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.nav a{font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.nav a:hover{border-color:var(--acc);color:var(--acc)}
+button{font:500 14px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:40px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible,.fold:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.desk{position:relative;border-radius:14px;overflow:hidden;height:clamp(440px,50vw,560px);background:linear-gradient(170deg,#0f4c5c 0%,#2a6f73 38%,#e0894f 78%,#f2b66d 100%);user-select:none;touch-action:none}
+.hill{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,#1c3b45,#0d2229);clip-path:polygon(0 40%,18% 22%,34% 46%,55% 12%,72% 38%,88% 20%,100% 34%,100% 100%,0 100%)}
+.menubar{position:absolute;top:0;left:0;right:0;height:26px;background:rgba(255,255,255,.18);backdrop-filter:blur(14px);display:flex;align-items:center;gap:16px;padding:0 12px;font-size:13px;color:#fff;z-index:5}
+.menubar .r{margin-left:auto}
+.hint{position:absolute;top:34px;left:12px;font-size:13px;color:#fff;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:99px;z-index:2;max-width:calc(100% - 24px)}
+.ic{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;color:#fff;font:600 18px "Inter Tight",sans-serif;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.35)}
+.dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:8px;align-items:flex-end;padding:7px 9px;border-radius:20px;background:var(--glass);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.35);z-index:3}
+.dock .ic{width:40px;height:40px;font-size:16px}
+/* desktop folders */
+.fold{position:absolute;display:grid;justify-items:center;gap:5px;cursor:grab;z-index:1;border-radius:14px;padding:4px}
+.fold.sel .face{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--acc)}
+.fold.drag{cursor:grabbing;z-index:4}
+.face{border-radius:22%;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.45);box-shadow:0 8px 20px rgba(0,0,0,.25);backdrop-filter:blur(14px) saturate(1.5)}
+.face .g4{display:grid;grid-template-columns:1fr 1fr;gap:9%;width:70%;height:70%}.face .g4 i{border-radius:22%;box-shadow:inset 0 -1px 0 rgba(0,0,0,.2)}
+.face svg{width:62%;height:62%}
+.face img{width:100%;height:100%;object-fit:cover}
+.face .one{width:66%;height:66%;border-radius:22%;display:grid;place-items:center;color:#fff;font:600 1.3em "Inter Tight"}
+.lbl{font:500 12.5px Inter;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);padding:1px 7px;border-radius:6px;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fold.sel .lbl{background:var(--acc);text-shadow:none}
+.pop{position:absolute;z-index:6;padding:12px;border-radius:16px;background:var(--glass);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.4);box-shadow:0 16px 40px rgba(0,0,0,.35);color:var(--ink);width:max-content;max-width:280px;animation:grow .16s ease-out}
+@keyframes grow{from{transform:scale(.85);opacity:0}}
+.pop .hd{display:flex;gap:8px;align-items:center;font:600 13px Inter;margin-bottom:8px}.pop .hd span{margin-left:auto;font-weight:500;color:var(--acc);cursor:pointer}
+.pop .grid{display:grid;grid-template-columns:repeat(4,56px);gap:8px}
+.pop .it{display:grid;justify-items:center;gap:3px;font-size:11.5px;text-align:center;line-height:1.2;cursor:pointer}
+.pop .it .ic{width:40px;height:40px;font-size:16px}.pop .it:hover .ic{transform:scale(1.08)}
+.toast{position:absolute;top:34px;right:12px;font-size:13px;background:var(--glass);backdrop-filter:blur(14px);padding:6px 12px;border-radius:10px;z-index:7}
+/* inspector */
+.insp{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);display:grid;gap:12px}
+.insp h3{margin:0;font-size:16px}
+.insp label.row{display:grid;gap:5px;font-size:13px;color:var(--mute)}
+.insp input[type=text]{font:16px Inter;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:40px}
+.sw{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.sw button{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;border:2px solid transparent}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.sw input[type=color]{width:32px;height:30px;border:0;padding:0;background:none;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.seg{display:flex;flex-wrap:wrap;gap:5px}.seg button{min-height:34px;padding:5px 9px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.small{font-size:13px;color:var(--mute)}
+/* tutorial */
+.tut{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgba(0,0,0,.35);padding:12px}
+.tcard{width:min(440px,100%);border-radius:16px;background:light-dark(#fbfbfc,#24262b);box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden;color:var(--ink)}
+.tpic{height:150px;display:grid;place-items:center;background:linear-gradient(160deg,#2a6f73,#e0894f)}
+.tbody{padding:16px 18px 6px}.tbody h3{margin:0 0 4px;font-size:20px}.tbody p{margin:0;font-size:15px;color:var(--mute)}
+.tfoot{display:flex;align-items:center;gap:8px;padding:12px 18px 16px}
+.tdots{display:flex;gap:6px;margin-right:auto}.tdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.tdots i.on{background:var(--acc)}
+/* settings mock */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.set{border:1px solid var(--line);border-radius:14px;background:light-dark(#fbfbfc,#24262b);overflow:hidden}
+.set .bar{padding:9px;text-align:center;font:600 13px Inter;border-bottom:1px solid var(--line)}
+.set .sec{padding:12px 16px}.set .sec>b{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.set .box{border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.set .ln{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--line);font-size:14px}.set .ln:first-child{border-top:0}
+.set .ln span.v{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tg{margin-left:auto;width:38px;height:22px;border-radius:99px;background:var(--line);position:relative;border:0;min-height:22px;padding:0}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.tg[aria-pressed=true]{background:var(--acc)}.tg[aria-pressed=true]::after{left:18px}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:#34c759;border-radius:99px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:600}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}.alt .card{background:var(--bg)}
+.card h3{margin-top:0}.card ul{margin:.3em 0 0;padding-left:1.1em}
+.checks{list-style:none;padding:0;margin:0}.checks li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.checks input{width:18px;height:18px;flex:none;margin-top:3px;accent-color:var(--acc)}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.two,.road{grid-template-columns:minmax(0,1fr)}.pop .grid{grid-template-columns:repeat(3,52px)}.dock .ic{width:30px;height:30px;font-size:12px}table{font-size:13px}th,td{padding:7px 5px}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.tg::after{transition:none}}
+</style></head><body>
+
+<header class="band"><div class="in">
+<h1>Huddle 1.1: folders on your desktop, a tutorial, and battery use</h1>
+<p class="lede">Your groups can now sit on the desktop as folders you can move, open and restyle. New users get a short walkthrough, and Settings shows how much energy Huddle uses. Everything below is a working mockup: drag the folders, click one, and change its look on the right.</p>
+<nav class="nav"><a href="#try">Try it</a><a href="#tutorial">Tutorial</a><a href="#settings">Settings and battery</a><a href="#how">How it works</a><a href="#plan">Build plan</a><a href="#checks">Double checks</a></nav>
+</div></header>
+
+<section class="band" id="try" style="padding-top:0"><div class="in stage">
+<div>
+<div class="desk" id="desk">
+  <div class="hill"></div>
+  <div class="menubar"><b>Finder</b><span>File</span><span>View</span><span class="r">Wed 9:41</span></div>
+  <div class="hint" id="hint">Drag a folder to move it. Click it to open. Double-click empty desktop to close.</div>
+  <div id="folders"></div>
+  <div class="dock" id="dock"></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+  <button id="first" class="pri">Simulate first launch</button>
+  <button id="addf">Show another group on the desktop</button>
+  <button id="reset">Reset demo</button>
+</div>
+<p class="small">Sample groups and apps. Lettered tiles stand in for the real app icons Huddle reads from each app.</p>
+</div>
+
+<aside class="insp" aria-label="Folder appearance">
+  <h3 id="inspT">Appearance</h3>
+  <label class="row">Name<input type="text" id="fName" maxlength="28"></label>
+  <div class="row small">Colour<div class="sw" id="fColor"></div></div>
+  <label class="row">Transparency <span id="fAlphaV" class="small"></span><input type="range" id="fAlpha" min="0" max="90" step="5"></label>
+  <div class="row small">Icon<div class="seg" id="fIcon"></div></div>
+  <label class="row" id="imgRow" hidden>Your image<input type="file" id="fImg" accept="image/png,image/jpeg,image/webp"></label>
+  <div class="row small">Size<div class="seg" id="fSize"></div></div>
+  <label class="chk"><input type="checkbox" id="fNames"> Show app names when open</label>
+  <label class="chk"><input type="checkbox" id="fShow" checked> Show on Desktop</label>
+  <p class="small" style="margin:0">Appearance options are for desktop folders only. Dock tiles keep matching the macOS icon style.</p>
+</aside>
+</div></section>
+
+<section class="band alt" id="tutorial"><div class="in two">
+<div>
+<h2>A tutorial on first launch, and any time from Settings</h2>
+<p>The first time Huddle opens, a short walkthrough appears over the desktop. Six screens, each with a picture and one sentence. <b>Skip</b> is always there, and the last screen has the <b>Set Up All Permissions</b> button, so new users finish ready to go.</p>
+<p>Settings gets a <b>Show Tutorial</b> button that replays it. Press <b>Simulate first launch</b> above, or the button in the Settings mockup below.</p>
+<p>Optional extra, later: small hint bubbles that point at the real buttons the first time you see the Groups window.</p>
+</div>
+<table><thead><tr><th>Screen</th><th>What it teaches</th></tr></thead><tbody id="tutTable"></tbody></table>
+</div></section>
+
+<section class="band" id="settings"><div class="in two">
+<div class="set" aria-label="Settings mockup">
+  <div class="bar">Huddle Settings</div>
+  <div class="sec"><b>Desktop</b><div class="box">
+    <div class="ln">Show groups on the desktop<button class="tg" aria-pressed="true" data-t aria-label="Show groups on the desktop"></button></div>
+    <div class="ln">Hide desktop folders in full-screen apps<button class="tg" aria-pressed="true" data-t aria-label="Hide in full-screen apps"></button></div>
+    <div class="ln">Snap folders to a grid<button class="tg" aria-pressed="false" data-t aria-label="Snap to grid"></button></div>
+  </div></div>
+  <div class="sec"><b>Battery</b><div class="box">
+    <div class="ln" style="display:block"><div style="display:flex;gap:10px"><b>Energy use: Very low</b><span class="v" id="bAvg"></span></div><div class="meter"><i id="bBar"></i></div></div>
+    <div class="ln">Energy since launch<span class="v">1.6 J</span></div>
+    <div class="ln">Processor time since launch<span class="v">2.9 s</span></div>
+    <div class="ln">Save power on battery<button class="tg" id="saver" aria-pressed="true" aria-label="Save power on battery"></button></div>
+    <div class="ln small" id="saverTxt"></div>
+  </div></div>
+  <div class="sec"><b>Help</b><div class="box">
+    <div class="ln">Tutorial<button id="replay" style="margin-left:auto;min-height:32px;padding:4px 12px">Show Tutorial…</button></div>
+  </div></div>
+</div>
+<div>
+<h2>Battery use, measured by macOS</h2>
+<p>The Battery section is already built into the app. It reads the same energy and processor counters Activity Monitor uses, for Huddle only, and samples them once a minute.</p>
+<p>On this Mac, Huddle used about <b>1.6 joules over roughly 20 hours</b> of running, an average of about 0.02 mW, and under 3 seconds of processor time. That rates as <b>Very low</b>. The figures in the mockup are those measurements.</p>
+<p><b>Save power on battery</b> makes Huddle check the Dock and icon style every 15 seconds instead of every 3 while unplugged. Hover, drop and click still respond instantly, because they react to the pointer rather than a timer.</p>
+<p>Desktop folders add almost nothing: they are still windows that redraw only when you move, open or restyle them.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="how"><div class="in two">
+<div>
+<h2>How desktop folders work</h2>
+<p><b>Huddle draws them itself.</b> Each folder is a small borderless window placed at the desktop layer: above your Finder icons, below every app window. Show Desktop, Mission Control and Stage Manager treat them like desktop icons.</p>
+<p><b>Same groups.</b> A group can live in the Dock, on the desktop, or both. Adding an app in one place updates the other.</p>
+<p><b>Positions are remembered</b> per display. If a display is unplugged, its folders move to the main screen and go back when it returns.</p>
+<p><b>Why not real Finder folders?</b> Finder folders can't be made see-through, can't open in place, and full of aliases they break when apps move.</p>
+</div>
+<div>
+<h3 style="margin-top:0">One decision for you: what does a click do?</h3>
+<label class="chk" style="margin:8px 0"><input type="radio" name="click" value="pop" checked> Opens in place, as a panel of apps on the desktop (recommended)</label>
+<label class="chk" style="margin:8px 0"><input type="radio" name="click" value="win"> Opens the Groups window, like clicking a Dock tile</label>
+<p class="small">Switch this and click a folder in the mockup to compare. Either way, right-click gives Rename, Appearance…, Launch All and Remove from Desktop, and dropping apps on a folder adds them.</p>
+</div>
+</div></section>
+
+<section class="band" id="plan"><div class="in">
+<h2>Build plan</h2>
+<div class="road">
+<div class="card"><h3>1. Battery <span class="small">done</span></h3><ul><li>Energy and processor counters</li><li>Battery section in Settings</li><li>Save power on battery</li></ul></div>
+<div class="card"><h3>2. Desktop folders</h3><ul><li>Desktop-layer windows</li><li>Drag, open in place, drop apps</li><li>Positions per display</li><li>Show on Desktop switch per group</li></ul></div>
+<div class="card"><h3>3. Appearance</h3><ul><li>Name, colour, transparency</li><li>Icon: apps, folder, symbol, app icon, your image</li><li>Size small, medium, large</li><li>Right-click menu</li></ul></div>
+<div class="card"><h3>4. Tutorial</h3><ul><li>Six-screen walkthrough</li><li>Shown once on first launch</li><li>Show Tutorial in Settings</li><li>Docs, screenshots, tests</li></ul></div>
+</div>
+</div></section>
+
+<section class="band alt" id="checks"><div class="in two">
+<div><h2>Double checks</h2><p>Each one gets tested before the stage is called done. Tick them off as you try them.</p></div>
+<ul class="checks" id="checkList"></ul>
+</div></section>
+
+<script>
+{
+const APPS={N:['Notes','#e6b422'],C:['Calendar','#e5484d'],R:['Reminders','#5b8def'],S:['Safari','#0a84ff'],M:['Mail','#2f7cf6'],P:['Pages','#ff9f0a'],K:['Keynote','#3478f6'],U:['Numbers','#30a14e'],F:['Photos','#d6409f'],G:['GarageBand','#f76b15'],I:['iMovie','#6e56cf'],W:['Freeform','#12a594']};
+const PAL=['#0A84FF','#30D158','#FF9F0A','#FF453A','#BF5AF2','#64D2FF','#8E8E93'];
+const GROUPS=[{name:'Daily',apps:'NCRS',color:'#0A84FF'},{name:'Work',apps:'MPKU',color:'#30D158'},{name:'Creative',apps:'FGIW',color:'#BF5AF2'}];
+const ICONS=[['preview','Apps'],['folder','Folder'],['symbol','Symbol'],['app','First app'],['image','Your image']];
+const SIZES=[['s','Small',52],['m','Medium',68],['l','Large',88]];
+const TUT=[
+ ['Welcome to Huddle','Keep groups of apps together, in the Dock and on your desktop.','grid'],
+ ['Make a group','Press + in the Groups window, or pick a suggestion made from your apps.','plus'],
+ ['Put it in the Dock','Add to Dock gives the group its own Dock icon that matches your icon style.','dock'],
+ ['Hover, click, drop','Hover the icon for a shelf of apps. Click to open the group. Drop apps on it to add them.','hover'],
+ ['Folders on your desktop','Show a group on the desktop, then drag it anywhere and give it your own colour and icon.','folder'],
+ ['One last step','Allow Accessibility so Huddle can see the Dock. One button does it.','shield']];
+const CHECKS=['Folders stay behind app windows and above desktop icons','Show Desktop and Mission Control keep folders visible','Folders hide in full-screen apps when that setting is on','Positions return after unplugging and replugging a display','Dropping apps on a folder adds them; the Dock tile updates too','Transparency stays readable on light and dark wallpapers','A custom image is copied into Huddle, so moving the original is fine','The tutorial shows once, Skip works, Show Tutorial replays it','VoiceOver reads folder names and app names','Battery figures match Activity Monitor; saver slows checks on battery'];
+let folders,sel,clickMode='pop',tutStep=0;
+const $=id=>document.getElementById(id),desk=$('desk'),fl=$('folders');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+function init(){folders=[mk(0,.06,.14),mk(1,.06,.40)];folders[1].icon='folder';folders[1].alpha=.35;sel=folders[0];render()}
+function mk(i,x,y){const g=GROUPS[i];return{id:i,name:g.name,apps:g.apps,color:g.color,alpha:.15,icon:'preview',img:null,size:'m',x,y,names:true,show:true}}
+function face(f,px){
+ const bg=hexA(f.color,1-f.alpha);let inner;
+ if(f.icon==='image'&&f.img)inner=`<img alt="" src="${f.img}">`;
+ else if(f.icon==='folder')inner=`<svg viewBox="0 0 40 32"><path d="M2 6a3 3 0 0 1 3-3h10l4 4h16a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="rgba(255,255,255,.9)"/><path d="M2 11h36v16a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="rgba(255,255,255,.65)"/></svg>`;
+ else if(f.icon==='symbol')inner=`<svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.6 6.6L12 16.3 6.2 19.8l1.6-6.6L2.7 8.8l6.7-.6z" fill="#fff"/></svg>`;
+ else if(f.icon==='app'){const a=APPS[f.apps[0]];inner=`<div class="one" style="background:${a[1]}">${f.apps[0]}</div>`}
+ else inner=`<div class="g4">${[...f.apps.slice(0,4)].map(k=>`<i style="background:${APPS[k][1]}"></i>`).join('')}</div>`;
+ return `<div class="face" style="width:${px}px;height:${px}px;background:${bg};font-size:${px/3}px">${inner}</div>`}
+function render(){
+ fl.innerHTML=folders.filter(f=>f.show).map(f=>{const px=SIZES.find(s=>s[0]===f.size)[2];
+  return `<div class="fold${f===sel?' sel':''}" tabindex="0" role="button" aria-label="${esc(f.name)} folder" data-id="${f.id}" style="left:${f.x*100}%;top:${f.y*100}%">${face(f,px)}<div class="lbl">${esc(f.name)}</div></div>`}).join('');
+ $('dock').innerHTML='NCSMF'.split('').map(k=>`<div class="ic" style="background:${APPS[k][1]}">${k}</div>`).join('')+'<div style="width:1px;height:34px;background:rgba(0,0,0,.25)"></div>'+GROUPS.map(g=>`<div class="ic" title="${g.name}" style="background:rgba(255,255,255,.55);display:grid;place-items:stretch;grid-template-columns:1fr 1fr;gap:3px;padding:5px">${[...g.apps].map(k=>`<i style="background:${APPS[k][1]};border-radius:3px"></i>`).join('')}</div>`).join('');
+ inspector()}
+function inspector(){
+ const f=sel;$('inspT').textContent=f?`Appearance: ${f.name}`:'Appearance';
+ $('fName').value=f.name;$('fAlpha').value=Math.round(f.alpha*100);$('fAlphaV').textContent=Math.round(f.alpha*100)+'% see-through';
+ $('fColor').innerHTML=PAL.map(c=>`<button style="background:${c}" aria-label="Colour ${c}" aria-pressed="${c===f.color}" data-c="${c}"></button>`).join('')+`<input type="color" id="fCustom" value="${f.color.toLowerCase()}" aria-label="Custom colour">`;
+ $('fIcon').innerHTML=ICONS.map(([k,l])=>`<button aria-pressed="${k===f.icon}" data-i="${k}">${l}</button>`).join('');
+ $('fSize').innerHTML=SIZES.map(([k,l])=>`<button aria-pressed="${k===f.size}" data-s="${k}">${l}</button>`).join('');
+ $('imgRow').hidden=f.icon!=='image';$('fNames').checked=f.names;$('fShow').checked=f.show}
+function closePop(){desk.querySelectorAll('.pop').forEach(p=>p.remove())}
+function toast(t){desk.querySelectorAll('.toast').forEach(p=>p.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;desk.append(d);setTimeout(()=>d.remove(),2200)}
+function openFolder(f,el){
+ closePop();if(clickMode==='win'){toast(`Opens the Groups window on “${f.name}”`);return}
+ const p=document.createElement('div');p.className='pop';
+ p.innerHTML=`<div class="hd"><i style="width:8px;height:8px;border-radius:50%;background:${f.color}"></i>${esc(f.name)}<span data-all>Launch All</span></div><div class="grid">${[...f.apps].map(k=>`<div class="it" data-a="${k}"><div class="ic" style="background:${APPS[k][1]}">${k}</div>${f.names?APPS[k][0]:''}</div>`).join('')}</div>`;
+ desk.append(p);const r=el.getBoundingClientRect(),d=desk.getBoundingClientRect();
+ let x=r.right-d.left+8,y=r.top-d.top;if(x+p.offsetWidth>d.width-8)x=r.left-d.left-p.offsetWidth-8;
+ p.style.left=Math.max(8,x)+'px';p.style.top=Math.min(Math.max(30,y),d.height-p.offsetHeight-70)+'px';
+ p.onclick=e=>{const a=e.target.closest('[data-a]');if(a){toast(`Opening ${APPS[a.dataset.a][0]}`);closePop()}if(e.target.closest('[data-all]')){toast(`Launching all ${f.apps.length} apps`);closePop()}}}
+let drag=null;
+fl.addEventListener('pointerdown',e=>{const el=e.target.closest('.fold');if(!el)return;const f=folders.find(x=>x.id==el.dataset.id);sel=f;
+ const d=desk.getBoundingClientRect();drag={f,el,sx:e.clientX,sy:e.clientY,ox:f.x*d.width,oy:f.y*d.height,moved:false};el.setPointerCapture(e.pointerId);
+ fl.querySelectorAll('.fold').forEach(x=>x.classList.toggle('sel',x===el));inspector()});
+fl.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.hypot(dx,dy)>4){drag.moved=true;closePop();drag.el.classList.add('drag')}
+ if(!drag.moved)return;const d=desk.getBoundingClientRect(),w=drag.el.offsetWidth,h=drag.el.offsetHeight;
+ drag.f.x=Math.min(Math.max(drag.ox+dx,0),d.width-w)/d.width;drag.f.y=Math.min(Math.max(drag.oy+dy,28),d.height-h-70)/d.height;
+ drag.el.style.left=drag.f.x*100+'%';drag.el.style.top=drag.f.y*100+'%'});
+fl.addEventListener('pointerup',()=>{if(!drag)return;const{f,el,moved}=drag;drag=null;el.classList.remove('drag');if(!moved)openFolder(f,el);else $('hint').textContent=`Moved “${f.name}”. Huddle remembers where it sits.`});
+fl.addEventListener('keydown',e=>{const el=e.target.closest('.fold');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=folders.find(x=>x.id==el.dataset.id);inspector();openFolder(sel,el)}});
+desk.addEventListener('dblclick',e=>{if(!e.target.closest('.fold,.pop'))closePop()});
+desk.addEventListener('pointerdown',e=>{if(!e.target.closest('.fold,.pop,.tut'))closePop()});
+const upd=fn=>{fn(sel);render()};
+$('fName').oninput=e=>{sel.name=e.target.value||'Untitled';const l=fl.querySelector('.sel .lbl');if(l)l.textContent=sel.name;$('inspT').textContent='Appearance: '+sel.name};
+$('fColor').onclick=e=>{const b=e.target.closest('[data-c]');if(b)upd(f=>f.color=b.dataset.c)};
+$('fColor').oninput=e=>{if(e.target.id==='fCustom'){sel.color=e.target.value;closePop();fl.innerHTML='';render()}};
+$('fAlpha').oninput=e=>upd(f=>f.alpha=e.target.value/100);
+$('fIcon').onclick=e=>{const b=e.target.closest('[data-i]');if(b)upd(f=>f.icon=b.dataset.i)};
+$('fSize').onclick=e=>{const b=e.target.closest('[data-s]');if(b)upd(f=>f.size=b.dataset.s)};
+$('fImg').onchange=e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>upd(f=>f.img=r.result);r.readAsDataURL(file)};
+$('fNames').onchange=e=>{sel.names=e.target.checked;closePop()};
+$('fShow').onchange=e=>{sel.show=e.target.checked;closePop();render();toast(sel.show?`“${sel.name}” is on the desktop`:`“${sel.name}” removed from the desktop (the group stays)`)};
+$('addf').onclick=()=>{const g=GROUPS.findIndex((_,i)=>!folders.some(f=>f.id===i));if(g<0){const h=folders.find(f=>!f.show);if(h){h.show=true;sel=h;render()}else toast('Every sample group is already on the desktop');return}const f=mk(g,.06,.66);folders.push(f);sel=f;render()};
+$('reset').onclick=()=>{closePop();closeTut();$('hint').textContent='Drag a folder to move it. Click it to open. Double-click empty desktop to close.';init()};
+document.querySelectorAll('input[name=click]').forEach(r=>r.onchange=()=>{clickMode=r.value;closePop()});
+// tutorial
+const PIC={grid:'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:84px;height:84px;padding:10px;border-radius:22px;background:#0a84ff"><i style="background:#fff;border-radius:7px"></i><i style="background:#ff9f0a;border-radius:7px"></i><i style="background:#fff;border-radius:7px"></i><i style="background:#fff;border-radius:7px"></i></div>',
+ plus:'<div style="width:84px;height:84px;border-radius:22px;border:3px dashed #fff;display:grid;place-items:center;color:#fff;font:600 46px Inter">+</div>',
+ dock:'<div style="display:flex;gap:6px;padding:8px;border-radius:16px;background:rgba(255,255,255,.4)"><i style="width:34px;height:34px;border-radius:9px;background:#e5484d"></i><i style="width:34px;height:34px;border-radius:9px;background:#30a14e"></i><i style="width:34px;height:34px;border-radius:9px;background:#fff;outline:3px solid #0a84ff"></i></div>',
+ hover:'<div style="display:grid;gap:8px;justify-items:center"><div style="display:flex;gap:6px;padding:7px;border-radius:12px;background:rgba(255,255,255,.55)"><i style="width:26px;height:26px;border-radius:7px;background:#e6b422"></i><i style="width:26px;height:26px;border-radius:7px;background:#e5484d"></i><i style="width:26px;height:26px;border-radius:7px;background:#0a84ff"></i></div><i style="width:40px;height:40px;border-radius:10px;background:#fff"></i></div>',
+ folder:'<div style="display:flex;gap:18px">'+['#bf5af2','#30d158'].map(c=>`<div style="width:64px;height:64px;border-radius:15px;background:${c};opacity:.8;border:1px solid #fff"></div>`).join('')+'</div>',
+ shield:'<svg width="80" height="80" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="#fff"/><path d="M8 12l3 3 5-6" stroke="#0a84ff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>'};
+$('tutTable').innerHTML=TUT.map((t,i)=>`<tr><td>${i+1}. ${t[0]}</td><td>${t[1]}</td></tr>`).join('');
+function showTut(i){tutStep=i;let t=desk.querySelector('.tut');if(!t){t=document.createElement('div');t.className='tut';desk.append(t)}
+ const s=TUT[i],last=i===TUT.length-1;
+ t.innerHTML=`<div class="tcard" role="dialog" aria-modal="true" aria-label="Huddle tutorial"><div class="tpic">${PIC[s[2]]}</div><div class="tbody"><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="tfoot"><div class="tdots">${TUT.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>${last?'':'<button data-k>Skip</button>'}${i?'<button data-b>Back</button>':''}<button class="pri" data-n>${last?'Set Up All Permissions':'Next'}</button></div></div>`;
+ t.querySelector('[data-n]').focus()}
+function closeTut(){desk.querySelector('.tut')?.remove()}
+desk.addEventListener('click',e=>{if(!e.target.closest('.tut'))return;
+ if(e.target.closest('[data-n]')){if(tutStep<TUT.length-1)showTut(tutStep+1);else{closeTut();toast('Permissions set up. You\'re ready.')}}
+ else if(e.target.closest('[data-b]'))showTut(tutStep-1);else if(e.target.closest('[data-k]')){closeTut();toast('Replay any time: Settings → Show Tutorial')}});
+desk.addEventListener('keydown',e=>{if(!desk.querySelector('.tut'))return;if(e.key==='Escape')closeTut();if(e.key==='ArrowRight'&&tutStep<TUT.length-1)showTut(tutStep+1);if(e.key==='ArrowLeft'&&tutStep>0)showTut(tutStep-1)});
+$('first').onclick=()=>{closePop();showTut(0);desk.scrollIntoView({behavior:'smooth',block:'center'})};
+$('replay').onclick=()=>{closePop();showTut(0);desk.scrollIntoView({behavior:'smooth',block:'center'})};
+// settings
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+const saverTxt=()=>{$('saverTxt').textContent=$('saver').getAttribute('aria-pressed')==='true'?'On battery, Huddle checks the Dock every 15 seconds instead of every 3.':'Huddle checks the Dock every 3 seconds, plugged in or not.'};
+$('saver').onclick=()=>{$('saver').setAttribute('aria-pressed',$('saver').getAttribute('aria-pressed')!=='true');saverTxt()};
+$('bAvg').textContent='about 0.02 mW';$('bBar').style.width='3%';saverTxt();
+$('checkList').innerHTML=CHECKS.map((c,i)=>`<li><input type="checkbox" id="c${i}"><label for="c${i}">${c}</label></li>`).join('');
+init();
+}
+</script>
+</body></html>

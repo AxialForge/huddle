@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Huddle: groups of apps in your Mac's Dock and on your desktop</title>
+<meta name="description" content="Huddle is a free, open-source Mac app that keeps groups of apps together as one Dock icon and as folders on your desktop.">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="assets/site.css?v=1.1.3">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">Huddle</a>
+    <nav aria-label="Site">
+      <a href="#features">Features</a>
+      <a href="#how" class="opt">How it works</a>
+      <a href="#permissions">Permissions</a>
+      <a href="#app-store" class="opt">Why not the App Store</a>
+      <a href="#install">Install</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/AxialForge/huddle">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="in">
+    <div>
+      <img class="appicon" src="images/icon.png" alt="Huddle app icon">
+      <h1>Your apps, in groups.</h1>
+      <p class="lede">Huddle keeps the apps you use together as one icon in your Dock and as a folder on your desktop. Hover to see them, click to open them, drop new ones in.</p>
+      <div class="cta">
+        <a class="btn pri" href="https://github.com/AxialForge/huddle/releases/latest/download/Huddle.dmg">Download Huddle 1.1</a>
+        <a class="btn ghost" href="#install">How to install</a>
+      </div>
+      <p class="meta">Free and open source (MIT) · macOS 14 Sonoma or later · About 2.3 MB · <a href="releases.html" style="color:#fff">All versions</a></p>
+    </div>
+    <img class="shot" src="images/groups-window.png" alt="The Huddle Groups window showing a Developer group with eight apps">
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="in">
+    <span class="tag">Features</span>
+    <h2>What Huddle does</h2>
+    <p class="lede">macOS lets you put apps in the Dock one at a time. Huddle adds the missing piece: groups.</p>
+
+    <div class="feature">
+      <div class="text">
+        <h3>A Dock icon for every group</h3>
+        <p>Give a group its own Dock icon, drawn from up to four of its apps. It matches your Mac's icon style: Default, Dark, Clear or Tinted.</p>
+        <ul>
+          <li><strong>Click</strong> it to open the group.</li>
+          <li><strong>Option-click</strong> it to open every app in the group.</li>
+          <li><strong>Drop apps</strong> on it to add them.</li>
+        </ul>
+      </div>
+      <img class="shot" src="images/tile-styles.png" alt="One group's Dock icon in the Default, Dark, Clear and Tinted styles">
+    </div>
+
+    <div class="feature flip">
+      <div class="text">
+        <h3>A shelf when you hover</h3>
+        <p>Rest the pointer on a group's Dock icon and a shelf of its apps appears above it, with the same badges and running dots the Dock shows. Click any app to open it.</p>
+      </div>
+      <img class="shot" src="images/hover-shelf.png" alt="A shelf of eight apps above a group icon in the Dock">
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <h3>Folders on your desktop</h3>
+        <p>Show any group on the desktop as a folder. Click to open it in place, drag to move it, and drop apps on it. Huddle remembers where it sits.</p>
+        <p>Each folder can have its own name, colour, transparency, size and icon: the group's apps, a folder, a symbol, its first app, or your own picture.</p>
+      </div>
+      <img class="shot" src="images/desktop-folder-styles.png" alt="Six desktop folders, each with a different icon style">
+    </div>
+
+    <div class="grid g3">
+      <div class="card"><h3>Drop panel</h3><p>Drag an app toward the Dock and a panel of your groups appears, so you can drop it straight into one.</p></div>
+      <div class="card"><h3>"Add to a group?"</h3><p>Add an app to the Dock and Huddle offers to put it in a group. A card also appears beside the Dock's right-click menu.</p></div>
+      <div class="card"><h3>Suggested groups</h3><p>Ready-made groups such as Communication, Creative and Developer, built from the apps already on your Mac.</p></div>
+      <div class="card"><h3>Shortcuts</h3><p>Control-Option-1 to 9 open each group's shelf at the pointer, from anywhere.</p></div>
+      <div class="card"><h3>Launch All, Quit All</h3><p>Start or close a whole group's apps at once. Quitting asks each app normally, so nothing loses unsaved work.</p></div>
+      <div class="card"><h3>Light on battery</h3><p>Settings shows Huddle's measured energy use. On the developer's Mac it averaged about 0.02 milliwatts.</p></div>
+    </div>
+
+    <p style="margin-top:28px"><a class="btn line" href="mockups/new-features.html">Try the interactive tour of desktop folders →</a></p>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="in">
+    <span class="tag">How it works</span>
+    <h2>What happens behind the scenes</h2>
+    <p class="lede">Huddle changes a few things on your Mac to do its job. Here is all of it, in plain words.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Your groups</h3>
+        <p>Saved in one readable file, <code>~/Library/Application Support/Huddle/groups.json</code>. Apps are remembered by their ID and location, so Huddle still finds them after updates.</p>
+      </div>
+      <div class="card">
+        <h3>Dock icons</h3>
+        <p>macOS only lets apps live in the Dock, so each group's icon is a small app (about 850 KB, mostly its icon) that Huddle makes in <code>Application Support/Huddle/Launchers</code>. Clicking it tells Huddle what to do, then it quits.</p>
+      </div>
+      <div class="card">
+        <h3>Adding an icon to your Dock</h3>
+        <p>macOS has no official way for an app to add something to the Dock. Huddle edits the Dock's own list of apps and restarts the Dock, which takes about a second. It never writes that list unless it could read it first, so your Dock can't be emptied by mistake.</p>
+      </div>
+      <div class="card">
+        <h3>Desktop folders</h3>
+        <p>These are small Huddle windows that sit just above your desktop icons and below every app. Nothing is added to your Desktop folder on disk.</p>
+      </div>
+      <div class="card">
+        <h3>Hover shelf and drop panel</h3>
+        <p>Huddle reads where the Dock's icons are, using the Accessibility permission, and follows the pointer near the Dock. It never reads what you type.</p>
+      </div>
+      <div class="card">
+        <h3>Nothing leaves your Mac</h3>
+        <p>Huddle makes no internet connections, has no account, no analytics and no ads. This website loads no outside fonts or trackers either.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="permissions">
+  <div class="in">
+    <span class="tag">Permissions</span>
+    <h2>What Huddle asks for, and why</h2>
+    <p class="lede">Huddle uses one macOS permission. Everything else works without it.</p>
+    <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>Permission</th><th>What Huddle uses it for</th><th>If you say no</th></tr></thead>
+      <tbody>
+        <tr><td>Accessibility</td><td>Seeing where the Dock's icons are and their badges; noticing hovers, drags and right-clicks near the Dock; pressing the close button of Finder windows Huddle itself opened; noticing Escape while a desktop folder is open</td><td>Groups, Dock icons, desktop folders and shortcuts still work. No hover shelf, drop panel, right-click card, "Add to a group?" prompt or Finder window closing.</td></tr>
+        <tr><td>Open at login (optional)</td><td>Starting Huddle when you log in, so your Dock icons always respond</td><td>Open Huddle yourself after you log in.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3>What Huddle changes outside its own folder</h3>
+    <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>What</th><th>When</th><th>How to undo it</th></tr></thead>
+      <tbody>
+        <tr><td>The Dock's list of apps</td><td>When you click Add to Dock, rename a group that's in the Dock, or remove it</td><td>Remove from Dock in the group, or drag the icon out of the Dock</td></tr>
+        <tr><td>Restarting the Dock</td><td>Right after each of those changes, and once when the icon style changes</td><td>Nothing to undo; it takes about a second</td></tr>
+        <tr><td>Finder windows</td><td>Only windows Huddle opened with Show in Finder, closed when you come back to Huddle</td><td>Turn it off in Settings → General</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="small mute">To turn Accessibility off at any time: System Settings → Privacy &amp; Security → Accessibility → switch Huddle off.</p>
+  </div>
+</section>
+
+<section class="band alt" id="app-store">
+  <div class="in">
+    <span class="tag">Honest answer</span>
+    <h2>Why isn't Huddle on the Mac App Store?</h2>
+    <p class="lede">Because Apple's rules would remove the features that make Huddle useful.</p>
+    <p>Every app in the Mac App Store has to run in Apple's <strong>sandbox</strong>, which stops it from changing other apps or reading what they show. That's a good rule for most apps, but Huddle's main job is working with another app: the Dock.</p>
+    <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>Feature</th><th>Allowed in the App Store?</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Groups window, Launch All, Quit All</td><td class="yes">Yes</td><td>Opening and quitting apps is allowed</td></tr>
+        <tr><td>Desktop folders and their appearance</td><td class="yes">Yes</td><td>They're Huddle's own windows</td></tr>
+        <tr><td>Shortcuts, menu bar menu, tutorial</td><td class="yes">Yes</td><td>Standard app features</td></tr>
+        <tr><td>Group icons in the Dock</td><td class="no">No</td><td>Huddle would need to change the Dock's settings and make small apps, which the sandbox blocks</td></tr>
+        <tr><td>Hover shelf, drop panel, right-click card</td><td class="no">No</td><td>They need Accessibility to see the Dock, which sandboxed apps can't use this way</td></tr>
+        <tr><td>"Add to a group?" prompt</td><td class="no">No</td><td>It reads the Dock's list of apps</td></tr>
+        <tr><td>Closing Finder windows Huddle opened</td><td class="no">No</td><td>It controls another app's windows</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>An App Store version could only be a cut-down Huddle without its Dock features. Rather than ship that, Huddle is released here, for free, with its full source code public so anyone can check exactly what it does.</p>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="in">
+    <span class="tag">Install</span>
+    <h2>Install Huddle</h2>
+    <div class="note good" role="note">
+      <strong>Signed and notarized by Apple.</strong>
+      <p>Huddle is signed with an Apple Developer ID and has passed Apple's notarization check, an automated scan for malware. So macOS opens it like any other app from the web. Notarization isn't the same as App Store review: Apple hasn't reviewed what Huddle does, which is why this page explains it in full, and the <a href="https://github.com/AxialForge/huddle">source code</a> is public.</p>
+    </div>
+    <div class="grid g2">
+      <div>
+        <h3>1. Download and copy</h3>
+        <ol class="steps">
+          <li><a href="https://github.com/AxialForge/huddle/releases/latest/download/Huddle.dmg">Download Huddle.dmg</a>.</li>
+          <li>Open it and drag <strong>Huddle</strong> onto <strong>Applications</strong>.</li>
+          <li>Eject the Huddle disk.</li>
+        </ol>
+        <h3>2. Open it</h3>
+        <ol class="steps">
+          <li>Open Huddle from Applications.</li>
+          <li>macOS asks once whether to open an app downloaded from the internet. Click <strong>Open</strong>.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>3. Set it up</h3>
+        <ol class="steps">
+          <li>The six-screen tutorial opens. Its last screen has <strong>Set Up All Permissions</strong>.</li>
+          <li>Switch <strong>Huddle</strong> on in the Accessibility list that opens.</li>
+          <li>Make a group, then click <strong>Add to Dock</strong> or <strong>Show on Desktop</strong>.</li>
+        </ol>
+        <h3>Check your download (optional)</h3>
+        <p>Each release lists a SHA-256 checksum. In Terminal:</p>
+        <p><code>shasum -a 256 ~/Downloads/Huddle.dmg</code></p>
+        <p>The result should match the one on the <a href="releases.html">Releases page</a>.</p>
+        <h3>Uninstall</h3>
+        <ol class="steps">
+          <li>In each group, click <strong>Remove from Dock</strong>.</li>
+          <li>Quit Huddle from its menu bar icon and delete it from Applications.</li>
+          <li>Delete the folder <code>~/Library/Application Support/Huddle</code>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="in">
+    <span class="tag">Questions</span>
+    <h2>Questions and known limits</h2>
+    <details><summary>Is Huddle free?</summary><p>Yes. It's free and open source under the MIT licence. There's no paid version, account or advert.</p></details>
+    <details><summary>Does it work without the Accessibility permission?</summary><p>Yes. Groups, Dock icons (click, Option-click, drop), desktop folders and shortcuts all work. Only the features that watch the Dock (hover shelf, drop panel, right-click card, "Add to a group?") need it.</p></details>
+    <details><summary>Why does my Dock blink when I add a group?</summary><p>Huddle restarts the Dock so it shows the new icon. It's the only way to add something to the Dock from an app, and takes about a second. Huddle saves up icon changes and restarts the Dock once, when you leave Huddle.</p></details>
+    <details><summary>Which Macs does it run on?</summary><p>Any Mac with macOS 14 Sonoma or later. Huddle is built for both Apple silicon and Intel, but has only been tested on Apple silicon so far. The Dock icon styles (Clear, Tinted) follow the newer macOS icon styles where your Mac has them.</p></details>
+    <details><summary>What hasn't been tested yet?</summary>
+      <ul>
+        <li>Unplugging and replugging a second display with a desktop folder on it.</li>
+        <li>Set Up All Permissions on a Mac where Accessibility hasn't been allowed before.</li>
+        <li>Running on an Intel Mac.</li>
+      </ul>
+      <p>Everything else in the <a href="https://github.com/AxialForge/huddle/blob/main/docs/Testing-Checklist.md">testing checklist</a> has passed.</p></details>
+    <details><summary>Known limits</summary>
+      <ul>
+        <li>Huddle can pause for a fraction of a second while it draws a new Dock icon.</li>
+        <li>Huddle has been tested on one developer's Mac so far. Please report anything odd.</li>
+      </ul></details>
+    <details><summary>Where do I report a problem or suggest something?</summary><p>Open an issue on <a href="https://github.com/AxialForge/huddle/issues">GitHub</a>. Include your macOS version and what you expected to happen.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>Huddle · MIT licence · © 2026 AxialForge</span>
+    <a href="releases.html">Releases</a>
+    <a href="https://github.com/AxialForge/huddle">Source code</a>
+    <a href="https://github.com/AxialForge/huddle/blob/main/docs/UserManual.md">User manual</a>
+    <a href="https://github.com/AxialForge/huddle/issues">Report a problem</a>
+    <span class="r">This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+</body>
+</html>
