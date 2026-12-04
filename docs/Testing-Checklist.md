@@ -63,4 +63,4 @@ Mark each item before a release. ✅ = passed in the last full pass (3 Dec 2026)
 - ✅ Dragging an edge resizes it, and the size is remembered
 - ✅ All toggles persist
 - ✅ Set Up All Permissions (Accessibility already allowed; a fresh account is still untested)
-- ✅ View in App Store disabled until a URL is set
+- ☐ About: Visit Website, Releases and updates, Source code on GitHub and Report a problem open the right pages

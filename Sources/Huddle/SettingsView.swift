@@ -2,9 +2,12 @@ import SwiftUI
 import Combine
 import ServiceManagement
 
-/// Links that change when Huddle is published. Set appStoreURL once the app is live.
+/// Huddle's public pages, shown in Settings → About.
 enum AppLinks {
-    static let appStoreURL: URL? = nil   // e.g. URL(string: "macappstore://apps.apple.com/app/id0000000000")
+    static let website = URL(string: "https://axialforge.github.io/huddle/")!
+    static let releases = URL(string: "https://axialforge.github.io/huddle/releases.html")!
+    static let source = URL(string: "https://github.com/AxialForge/huddle")!
+    static let issues = URL(string: "https://github.com/AxialForge/huddle/issues")!
 }
 
 /// Checks and requests the permissions Huddle uses.
@@ -114,14 +117,16 @@ struct SettingsView: View {
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
-                    if let url = AppLinks.appStoreURL {
-                        Button("View in App Store") { NSWorkspace.shared.open(url) }
-                    } else {
-                        Button("View in App Store") {}
-                            .disabled(true)
-                            .help("Available once Huddle is published.")
-                    }
+                    Button("Visit Website") { NSWorkspace.shared.open(AppLinks.website) }
+                        .help(AppLinks.website.absoluteString)
                 }
+                HStack(spacing: 16) {
+                    Link("Releases and updates", destination: AppLinks.releases)
+                    Link("Source code on GitHub", destination: AppLinks.source)
+                    Link("Report a problem", destination: AppLinks.issues)
+                    Spacer()
+                }
+                .font(.callout)
                 HStack {
                     Text("Groups are saved in Application Support/Huddle.").foregroundStyle(.secondary)
                     Spacer()

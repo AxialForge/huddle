@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Settings → About: Visit Website, plus links to Releases and updates, Source code on GitHub and Report a problem (replaces the unused View in App Store button).
+
 ## 1.1 (December 2026), first public release
 - Desktop folders: show any group on the desktop. Click to open it in place, drag to move (its position is remembered), drop apps to add them, right-click for more.
 - Folder appearance: name, colour (presets or custom), transparency, icon (apps, folder, symbol, first app or your own image) and size, with a live preview. Right-click a folder for Rename… and Appearance….
