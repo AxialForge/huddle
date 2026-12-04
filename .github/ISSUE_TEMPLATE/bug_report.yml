@@ -1,0 +1,87 @@
+name: Report a problem
+description: Something in Huddle doesn't work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Please don't include anything private, such as your name, email or screenshots showing personal files.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+      placeholder: "I dragged Safari onto the Daily tile, but it wasn't added to the group."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: |
+        1. Open Huddle
+        2. ...
+        3. ...
+  - type: input
+    id: huddle-version
+    attributes:
+      label: Huddle version
+      description: In Huddle, open Settings → About.
+      placeholder: "1.1"
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      description: Apple menu → About This Mac.
+      placeholder: "macOS 26.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: mac
+    attributes:
+      label: Mac type
+      options:
+        - Apple silicon (M1 or later)
+        - Intel
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Huddle?
+      multiple: true
+      options:
+        - Groups window
+        - Dock icon (click, Option-click, drop)
+        - Hover shelf
+        - Drop panel
+        - Right-click card or "Add to a group?"
+        - Desktop folders
+        - Shortcuts (Control-Option-1 to 9)
+        - Settings or permissions
+        - Installing or opening Huddle
+        - Something else
+  - type: dropdown
+    id: accessibility
+    attributes:
+      label: Is Accessibility turned on for Huddle?
+      description: System Settings → Privacy & Security → Accessibility.
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+  - type: dropdown
+    id: displays
+    attributes:
+      label: How many displays?
+      options:
+        - One
+        - Two or more
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots or a screen recording help a lot. Drag them here.
