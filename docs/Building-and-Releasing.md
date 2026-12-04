@@ -53,10 +53,7 @@ The App Store requires the App Sandbox. Huddle's core features don't work inside
 
 Publishing there would mean dropping the Dock tiles and the hover shelf. Most utilities like this ship notarized from their own website instead.
 
-The **View in App Store** button is ready. Once there is a store page (or a download page), set the link in `Sources/Huddle/SettingsView.swift`:
-```swift
-static let appStoreURL: URL? = URL(string: "https://apps.apple.com/app/idXXXXXXXXX")
-```
+Settings → About links to the website, the releases page, the source code and the issue tracker. The addresses are in `AppLinks` in `Sources/Huddle/SettingsView.swift`.
 
 ## App ID
 - The bundle ID is `io.github.axialforge.huddle` (it was `local.huddle.app` before 1.1; settings are copied across on first launch).

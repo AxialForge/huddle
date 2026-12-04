@@ -109,7 +109,7 @@ The Settings window can be resized and scrolls, so it fits any screen. It rememb
 | Battery | Energy use | How much energy Huddle uses, measured by macOS |
 | | Save power on battery | Checks the Dock every 15 s instead of 3 s when unplugged |
 | Help | Show Tutorial… | Replays the walkthrough |
-| About | View in App Store | Active once Huddle is published |
+| About | Visit Website, plus links to Releases and updates, Source code on GitHub and Report a problem | Opens in your web browser |
 | | Data folder | Where groups and tiles are kept |
 
 ## 8. Removing Huddle
