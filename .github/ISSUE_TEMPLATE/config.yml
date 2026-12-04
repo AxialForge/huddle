@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How Huddle works, permissions and install help
+    url: https://axialforge.github.io/huddle/
+    about: Read the website first. Many questions are answered there.
+  - name: Troubleshooting
+    url: https://github.com/AxialForge/huddle/blob/main/docs/Troubleshooting.md
+    about: Fixes for common problems.

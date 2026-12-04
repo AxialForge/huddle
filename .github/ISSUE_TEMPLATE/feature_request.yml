@@ -1,0 +1,20 @@
+name: Suggest an idea
+description: Something you'd like Huddle to do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      placeholder: "Let me sort the apps in a group alphabetically."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help you?
+      description: What you're trying to do today, and what gets in the way.
+  - type: markdown
+    attributes:
+      value: |
+        Some ideas can't work outside macOS's rules. Huddle can't change how the Dock itself draws or behaves, only add its own tiles and windows. See the [Roadmap](https://github.com/AxialForge/huddle/blob/main/ROADMAP.md) for what's already planned.
