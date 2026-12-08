@@ -13,3 +13,9 @@ build/
 
 # Local tools
 .claude/
+
+# Signing files: never commit
+*.cer
+*.certSigningRequest
+*.p12
+*.p8
