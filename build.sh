@@ -11,6 +11,8 @@ mkdir -p "$APP/Contents/MacOS"
 mkdir -p "$APP/Contents/Resources"
 cp "$BIN/Huddle" "$APP/Contents/MacOS/Huddle"
 cp "$BIN/HuddleLauncher" "$APP/Contents/Resources/HuddleLauncher"
+# The debug symbols name every source file with its full path, which has the builder's user name in it.
+strip -S "$APP/Contents/MacOS/Huddle" "$APP/Contents/Resources/HuddleLauncher"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -20,8 +22,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleIdentifier</key><string>io.github.axialforge.huddle</string>
   <key>CFBundleExecutable</key><string>Huddle</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.1</string>
-  <key>CFBundleVersion</key><string>12</string>
+  <key>CFBundleShortVersionString</key><string>1.1.1</string>
+  <key>CFBundleVersion</key><string>13</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>LSUIElement</key><true/>
   <key>CFBundleIconFile</key><string>AppIcon</string>

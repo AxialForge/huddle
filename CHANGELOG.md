@@ -1,6 +1,7 @@
 # Changelog
 
-## Unreleased
+## 1.1.1 (December 2026)
+- Build details that the app does not need are no longer in the download.
 - Settings → About: Visit Website, plus links to Releases and updates, Source code on GitHub and Report a problem (replaces the unused View in App Store button).
 
 ## 1.1 (December 2026), first public release

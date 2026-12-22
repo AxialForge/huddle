@@ -3,6 +3,9 @@
 set -e
 cd "$(dirname "$0")"
 ./build.sh
+APP=build/Huddle.app
+# Raw bytes, because `strings` skips parts of a program file.
+LC_ALL=C grep -rqaE "/Users/|$(id -un)" "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Info.plist" && { echo "The app contains a path or user name from this Mac."; exit 1; }
 STAGE=build/dmg
 rm -rf "$STAGE" build/Huddle.dmg
 mkdir -p "$STAGE"
